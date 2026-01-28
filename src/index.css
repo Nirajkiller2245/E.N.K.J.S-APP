@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #000000;
+  --primary-dark: #222222;
+  --secondary: #444444;
+  --background: #f0f0f0;
+  /* Slight gray to make the white cards pop */
+  --surface: #ffffff;
+  --text-main: #000000;
+  --text-muted: #666666;
+  --border: #000000;
+  --success: #000000;
+  --radius: 12px;
+
+  /* 3D Effects */
+  --shadow-3d: 6px 6px 0px 0px #000000;
+  --shadow-3d-hover: 8px 8px 0px 0px #000000;
+  --shadow-3d-active: 2px 2px 0px 0px #000000;
+
+  --font-sans: 'Space Grotesk', sans-serif;
+  /* More modern, techy font */
+}
+
+@media (prefers-color-scheme: dark) {
+
+  /* Enforcing White/Black theme even in dark mode as per user request */
+  :root {
+    --primary: #000000;
+    --primary-dark: #222222;
+    --secondary: #444444;
+    --background: #f0f0f0;
+    --surface: #ffffff;
+    --text-main: #000000;
+    --text-muted: #666666;
+    --border: #000000;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(#000000 1px, transparent 1px);
+  background-size: 20px 20px;
+  /* Dot pattern for depth */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  width: 100%;
+}
+
+/* Utilities */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-3d);
+  margin-bottom: 2rem;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.2s;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.input:focus {
+  outline: none;
+  background-color: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--primary);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.1s;
+  width: 100%;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-3d);
+}
+
+.btn:hover {
+  background-color: #222;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-3d-active);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text-main);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.btn-secondary:hover {
+  background-color: #f4f4f5;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.gap-2 {
+  gap: 1rem;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.signature-canvas {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  transition: all 0.2s;
+}
+
+.signature-canvas:hover {
+  border-style: solid;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: transparent;
+  padding: 0;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 700;
+  color: var(--text-main);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 4px 4px 0px #000000;
+  text-transform: uppercase;
+}
+
+.tab.active {
+  background: var(--primary);
+  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+/* Chatbot Specifics to fix visibility */
+.chatbot-container {
+  z-index: 9999 !important;
+}
